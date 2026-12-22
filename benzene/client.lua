@@ -2,6 +2,7 @@ local args = {...}
 local component = require("component")
 local event = require("event")
 local serialization = require("serialization")
+local interface = require("interface")
 local modem = component.modem
 local PORT = 100
 local SERVER
@@ -52,17 +53,15 @@ while running do
     if success then
         ---@cast result string
         data.benzene = serialization.unserialize(result)
+        interface.draw(data.benzene[1])
     else 
         break;
-    end
-
-    for i, v in pairs(data.benzene[1]) do
-        print(i, v)
     end
     os.sleep(1)
 end
 
 event.ignore("interrupted", stop)
 modem.close(PORT)
+interface.clear()
 
 print("Encerrado.")
