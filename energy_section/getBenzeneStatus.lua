@@ -1,5 +1,16 @@
 local component = require("component")
-local supertankproxy = component.proxy("ad503e54-246b-4149-bfe3-8a015897f274")
-local supertank = component.gt_machine.getEUStored()
+local getcomponent = require("get_component")
+local sides = require("sides")
 
-print(string.format("Super Tank EU Stored: %s \n", supertank))
+local function getBenzeneStatus()
+    local tank = getcomponent.findComponent("tank_controller")
+    if not tank then
+        error("Tank controller não encontrado.")
+    end
+    return tank.getFluidInTank(sides.south)
+end
+
+return 
+{
+    getBenzeneStatus = getBenzeneStatus
+}
