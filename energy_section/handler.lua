@@ -14,7 +14,7 @@ local handlers = {
         return serialization.serialize({online = true})
     end,
 
-    PING = function()
+    TANK_SECTION_PING = function()
         return "PONG"
     end
 }
